@@ -1,3 +1,3 @@
 [workspace]
-members = ["day01-dusty-shed"]
+members = ["day01-dusty-shed", "day02-fulminating-farmland"]
 resolver = "2"
