@@ -1,0 +1,9 @@
+# Build artifacts
+debug/
+target/
+
+# Dependency lock
+Cargo.lock
+
+# Input files
+input
