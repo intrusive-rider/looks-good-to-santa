@@ -1,6 +1,6 @@
 use std::{cmp::Reverse, collections::HashMap};
 
-struct Entry {
+struct IdEntry {
     id: u32,
     freq: u32,
 }
@@ -21,9 +21,9 @@ fn main() {
     }
 
     // Sort (descending)
-    let mut entries: Vec<Entry> = freqs
+    let mut entries: Vec<IdEntry> = freqs
         .into_iter()
-        .map(|(id, freq)| Entry { id, freq })
+        .map(|(id, freq)| IdEntry { id, freq })
         .collect();
 
     entries.sort_by_key(|entry| (Reverse(entry.freq), entry.id));
