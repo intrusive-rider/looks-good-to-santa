@@ -1,4 +1,4 @@
-use std::{cmp::Reverse, collections::HashMap};
+use std::cmp::Reverse;
 
 struct IdEntry {
     id: u32,
@@ -14,34 +14,31 @@ fn main() {
         .map(|line| line.parse().unwrap())
         .collect();
 
-    // Count freqs
-    let mut freqs: HashMap<u32, u32> = HashMap::new();
+    // Insert into a `Vec`, then sort (descending ID)
+    let mut entries: Vec<IdEntry> = Vec::new();
     for id in ids {
-        freqs.entry(id).and_modify(|count| *count += 1).or_insert(1);
+        match entries.iter().position(|entry| entry.id == id) {
+            Some(i) => entries[i].freq += 1,
+            None => entries.push(IdEntry { id, freq: 1 }),
+        }
     }
 
-    // Sort (descending)
-    let mut entries: Vec<IdEntry> = freqs
-        .into_iter()
-        .map(|(id, freq)| IdEntry { id, freq })
-        .collect();
-
     entries.sort_by_key(|entry| (Reverse(entry.freq), entry.id));
-
+    
     // Get results
-    let answer_pt1: u64 = entries
+    let top_3_most: u64 = entries
         .iter()
         .take(3)
         .map(|entry| u64::from(entry.id))
         .product();
 
-    let answer_pt2: u64 = entries
+    let top_3_least: u64 = entries
         .iter()
         .rev()
         .take(3)
         .map(|entry| u64::from(entry.id))
         .product();
 
-    println!("Pt. 1 answer: {}", answer_pt1);
-    println!("Pt. 2 answer: {}", answer_pt2);
+    println!("Pt. 1 answer: {}", top_3_most);
+    println!("Pt. 2 answer: {}", top_3_least);
 }
