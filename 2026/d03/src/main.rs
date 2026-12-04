@@ -3,52 +3,52 @@ use std::{
     ops::{Add, Sub},
 };
 
-const TREE: char = '#';
-
 #[derive(Hash, PartialEq, Eq, Debug, Clone, Copy)]
-struct TreeLoc {
-    row: i32,
-    col: i32,
+struct Vec2D {
+    x: i32,
+    y: i32,
 }
 
-impl Add for TreeLoc {
-    type Output = TreeLoc;
+impl Add for Vec2D {
+    type Output = Vec2D;
 
-    fn add(self, other: TreeLoc) -> TreeLoc {
-        return TreeLoc {
-            row: self.row + other.row,
-            col: self.col + other.col,
+    fn add(self, other: Vec2D) -> Vec2D {
+        return Vec2D {
+            x: self.x + other.x,
+            y: self.y + other.y,
         };
     }
 }
 
-impl Sub for TreeLoc {
-    type Output = TreeLoc;
+impl Sub for Vec2D {
+    type Output = Vec2D;
 
-    fn sub(self, other: TreeLoc) -> TreeLoc {
-        return TreeLoc {
-            row: self.row - other.row,
-            col: self.col - other.col,
+    fn sub(self, other: Vec2D) -> Vec2D {
+        return Vec2D {
+            x: self.x - other.x,
+            y: self.y - other.y,
         };
     }
 }
 
 fn main() {
+    const TREE: char = '#';
+
     // Read input
     let input = include_str!("../input/foggy-forest.txt");
     let layout: Vec<&str> = input.trim().lines().collect();
 
     // List the trees
-    let trees: HashSet<TreeLoc> = layout
+    let trees: HashSet<Vec2D> = layout
         .into_iter()
         .enumerate()
-        .flat_map(|(row, line)| {
+        .flat_map(|(x, line)| {
             line.chars()
                 .enumerate()
                 .filter(|(_, char)| *char == TREE)
-                .map(move |(col, _)| TreeLoc {
-                    row: row as i32,
-                    col: col as i32,
+                .map(move |(y, _)| Vec2D {
+                    x: x as i32,
+                    y: y as i32,
                 })
         })
         .collect();
@@ -60,23 +60,22 @@ fn main() {
     for t1 in &trees {
         for t2 in &trees {
             let diff = *t2 - *t1;
-            if diff.row <= 0 || diff.col < 0 {
+            if diff.x <= 0 || diff.y < 0 {
                 continue;
             }
 
-            let rot = TreeLoc {
-                row: diff.col,
-                col: -diff.row,
+            let rot = Vec2D {
+                x: diff.y,
+                y: -diff.x,
             };
 
             let t1_opp = *t1 + rot;
             let t2_opp = *t2 + rot;
 
             if trees.contains(&t1_opp) && trees.contains(&t2_opp) {
-                if diff.col == 0 {
+                if diff.y == 0 {
                     count_aligned += 1;
                 }
-
                 count_all += 1;
             }
         }
