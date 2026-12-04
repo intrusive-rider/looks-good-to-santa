@@ -11,8 +11,10 @@ Navigate to a year's folder, then run
 cargo run -p <solution folder name>
 ```
 
-Example: 
+Example:
+
 > In `2026/`:
+>
 > ```bash
-> cargo run -p day01-dusty-shed
+> cargo run -p d01
 > ```
