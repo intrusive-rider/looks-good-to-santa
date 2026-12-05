@@ -20,7 +20,13 @@ fn min_instr(bcode: &str) -> usize {
 
 fn main() {
     let input = include_str!("../input/perilous-pier.txt");
+
     let bcodes = input.trim().lines();
+    let bcode_mega: String = bcodes.clone().collect();
+
     let total: usize = bcodes.map(|bcode| min_instr(bcode)).sum();
+    let total_mega = min_instr(&bcode_mega);
+
     println!("Pt. 1 answer: {}", total);
+    println!("Pt. 2 answer: {}", total_mega);
 }
