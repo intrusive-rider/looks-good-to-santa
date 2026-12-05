@@ -1,9 +1,8 @@
-use std::{
-    collections::HashSet,
-    ops::{Add, Sub},
-};
+use std::ops::{Add, Sub};
 
-#[derive(Hash, PartialEq, Eq, Clone, Copy)]
+const TREE: u8 = b'#';
+
+#[derive(Clone, Copy)]
 struct Vec2D {
     x: i32,
     y: i32,
@@ -32,20 +31,18 @@ impl Sub for Vec2D {
 }
 
 fn main() {
-    const TREE: char = '#';
-
     // Read input
     let input = include_str!("../input/foggy-forest.txt");
-    let layout: Vec<&str> = input.trim().lines().collect();
+    let layout: Vec<&[u8]> = input.trim().lines().map(str::as_bytes).collect();
 
     // List the trees
-    let trees: HashSet<Vec2D> = layout
-        .into_iter()
+    let trees: Vec<Vec2D> = layout
+        .iter()
         .enumerate()
         .flat_map(|(x, line)| {
-            line.chars()
+            line.iter()
                 .enumerate()
-                .filter(|(_, char)| *char == TREE)
+                .filter(|&(_, &c)| c == TREE)
                 .map(move |(y, _)| Vec2D {
                     x: x as i32,
                     y: y as i32,
@@ -54,12 +51,21 @@ fn main() {
         .collect();
 
     // Count results
-    let mut count_aligned: usize = 0;
-    let mut count_all: usize = 0;
+    let has_tree = |p: Vec2D| {
+        p.x >= 0
+            && p.y >= 0
+            && layout
+                .get(p.x as usize)
+                .and_then(|row| row.get(p.y as usize))
+                == Some(&TREE)
+    };
 
-    for t1 in &trees {
-        for t2 in &trees {
-            let diff = *t2 - *t1;
+    let mut count_aligned = 0;
+    let mut count_all = 0;
+
+    for (i, &t1) in trees.iter().enumerate() {
+        for &t2 in &trees[i + 1..] {
+            let diff = t2 - t1;
             if diff.x <= 0 || diff.y < 0 {
                 continue;
             }
@@ -69,10 +75,7 @@ fn main() {
                 y: -diff.x,
             };
 
-            let t1_opp = *t1 + rot;
-            let t2_opp = *t2 + rot;
-
-            if trees.contains(&t1_opp) && trees.contains(&t2_opp) {
+            if has_tree(t1 + rot) && has_tree(t2 + rot) {
                 if diff.y == 0 {
                     count_aligned += 1;
                 }
