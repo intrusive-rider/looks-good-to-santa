@@ -3,7 +3,7 @@ use std::{
     ops::{Add, Sub},
 };
 
-#[derive(Hash, PartialEq, Eq, Debug, Clone, Copy)]
+#[derive(Hash, PartialEq, Eq, Clone, Copy)]
 struct Vec2D {
     x: i32,
     y: i32,
