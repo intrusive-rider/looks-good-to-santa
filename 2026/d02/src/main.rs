@@ -1,7 +1,7 @@
-const WAYPOINT: &str = "roygbv";
+const WAYPOINT: &[u8] = b"roygbv";
 
 struct CmdEntry {
-    cmd: char,
+    cmd: u8,
     freq: u32,
 }
 
@@ -20,8 +20,8 @@ fn main() {
     let mut cur = 0;
     let mut steps = 0;
 
-    for cmd in cmds.chars() {
-        let target = match WAYPOINT.find(cmd) {
+    for cmd in cmds.bytes() {
+        let target = match WAYPOINT.iter().position(|&c| c == cmd) {
             Some(target) => target,
             None => continue,
         };
@@ -34,25 +34,25 @@ fn main() {
 
     // Pt. 2
 
-    const CMD_LONGEST: &str = "rvbgyo";
+    const CMD_LONGEST: &[u8] = b"rvbgyo";
 
     // Insert into a `Vec`, then sort (according to `CMD_LONGEST`)
     let mut entries: Vec<CmdEntry> = Vec::new();
-    for cmd in cmds.chars() {
+    for cmd in cmds.bytes() {
         match entries.iter().position(|entry| entry.cmd == cmd) {
             Some(i) => entries[i].freq += 1,
             None => entries.push(CmdEntry { cmd, freq: 1 }),
         };
     }
 
-    entries.sort_by_key(|entry| CMD_LONGEST.find(entry.cmd));
+    entries.sort_by_key(|entry| CMD_LONGEST.iter().position(|&c| c == entry.cmd));
 
     // Count steps
     cur = 0;
     let mut steps_longest = 0;
 
     for entry in entries {
-        let target = match WAYPOINT.find(entry.cmd) {
+        let target = match WAYPOINT.iter().position(|&c| c == entry.cmd) {
             Some(target) => target,
             None => continue,
         };
