@@ -8,14 +8,14 @@ fn calc_step(cur: usize, target: usize) -> usize {
 fn main() {
     // Read input
     let input = include_str!("../input/fulminating-farmland.txt");
-    let cmds = input.trim();
+    let targets = input.trim();
 
     // Pt. 1
     let mut cur = 0;
     let mut steps = 0;
     let mut counts = [0; WAYPOINT.len()];
 
-    for target in cmds
+    for target in targets
         .bytes()
         .filter_map(|t| WAYPOINT.iter().position(|&w| t == w))
     {
