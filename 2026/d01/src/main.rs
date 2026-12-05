@@ -5,6 +5,10 @@ struct IdEntry {
     freq: u32,
 }
 
+fn multiply_top_3<'a>(iter: impl Iterator<Item = &'a IdEntry>) -> u64 {
+    return iter.take(3).map(|entry| u64::from(entry.id)).product();
+}
+
 fn main() {
     // Read input
     let input = include_str!("../input/dusty-shed.txt");
@@ -24,21 +28,11 @@ fn main() {
     }
 
     entries.sort_by_key(|entry| (Reverse(entry.freq), entry.id));
-    
+
     // Get results
-    let top_3_most: u64 = entries
-        .iter()
-        .take(3)
-        .map(|entry| u64::from(entry.id))
-        .product();
+    let product_most = multiply_top_3(entries.iter());
+    let product_least = multiply_top_3(entries.iter().rev());
 
-    let top_3_least: u64 = entries
-        .iter()
-        .rev()
-        .take(3)
-        .map(|entry| u64::from(entry.id))
-        .product();
-
-    println!("Pt. 1 answer: {}", top_3_most);
-    println!("Pt. 2 answer: {}", top_3_least);
+    println!("Pt. 1 answer: {}", product_most);
+    println!("Pt. 2 answer: {}", product_least);
 }
