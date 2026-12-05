@@ -1,21 +1,25 @@
 const WILD: u8 = b'?';
 
-fn fits(bcode: &str, min: usize) -> bool {
-    let mut rep = vec![WILD; min];
-    for (i, c) in bcode.bytes().enumerate() {
-        if rep[i % min] == WILD {
-            rep[i % min] = c;
-        }
-        if c != WILD && rep[i % min] != WILD && rep[i % min] != c {
-            return false;
+fn fits(bcode: &[u8], min: usize) -> bool {
+    for r in 0..min {
+        let mut expected = WILD;
+        for &c in bcode[r..].iter().step_by(min) {
+            if c == WILD {
+                continue;
+            }
+            
+            if expected == WILD {
+                expected = c;
+            } else if c != expected {
+                return false;
+            }
         }
     }
     return true;
 }
 
-fn min_instr(bcode: &str) -> usize {
-    let mut range = 1..=bcode.len();
-    return range.find(|&min| fits(bcode, min)).unwrap_or(0);
+fn min_instr(bcode: &[u8]) -> usize {
+    return (1..=bcode.len()).find(|&min| fits(bcode, min)).unwrap_or(0);
 }
 
 fn main() {
@@ -24,8 +28,8 @@ fn main() {
     let bcodes = input.trim().lines();
     let bcode_mega: String = bcodes.clone().collect();
 
-    let total: usize = bcodes.map(|bcode| min_instr(bcode)).sum();
-    let total_mega = min_instr(&bcode_mega);
+    let total: usize = bcodes.map(|bcode| min_instr(bcode.as_bytes())).sum();
+    let total_mega = min_instr(bcode_mega.as_bytes());
 
     println!("Pt. 1 answer: {}", total);
     println!("Pt. 2 answer: {}", total_mega);
